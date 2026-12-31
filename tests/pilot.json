@@ -1,0 +1,5 @@
+{"clients":["store-a","gym-b","school-c"],"events":[
+{"tenant":"store-a","id":"1","kind":"backup_failed"},
+{"tenant":"store-a","id":"1","kind":"backup_failed"},
+{"tenant":"gym-b","id":"1","kind":"access_changed"}],
+"expected":{"store-a":["backup_failed"],"gym-b":["access_changed"],"school-c":["no_telemetry"]}}
