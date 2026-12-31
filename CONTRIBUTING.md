@@ -1,0 +1,2 @@
+# Contribution process
+Open an issue for a non-sensitive change or submit a pull request. Contributions are accepted under Apache-2.0. Use fictional examples. State the problem and expected result, add a reproducing test and run the suite. Keep changes small. A maintainer reviews every patch. Changes affecting scope, privacy or permissions need a second security reviewer. Do not merge a failing build or add external services. Disclose provenance and license for every new dependency. Never include customer data. See [SECURITY.md](SECURITY.md) for private reports.

@@ -1,0 +1,31 @@
+# APEX Community Edition | 0.2 offline preview
+
+APEX is a desktop exercise for learning how to review simulated security events for three fictional clients. It uses fixed rules and runs locally. The optional Windows file viewer compares PE headers without running the files.
+
+[Sample report](Preview.html) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Apache License 2.0](LICENSE)
+
+This preview is for learning and evaluation. It has no live monitoring, AI inference, or production integration.
+
+## Run
+Extract the whole archive. On Windows with Python 3.13 and Tkinter double click patches/Start-APEX.cmd. From the extracted root you can also run python -I -B source/desk.py. Standard library only. No installer, model download, API key, network, background service or admin access is required.
+
+Choose Start simulation. Switch clients using the left column. Findings shows a simulated review, Team lets you suspend individual roles, History shows the selected audit trail. Use Save report to create a new text file. Emergency stop clears queued work and blocks analysis, review and export. Start simulation explicitly to resume. Suspended roles stay suspended. Close to discard session state. Saved text exports remain. Reopening starts a fresh paused simulation.
+
+## Reverse engineering
+Start simulation, choose Reverse engineering in the left menu and try the synthetic sample. Open file sets the reference. Compare checks a second file against that first reference. Only use authorized, local EXE or DLL files up to 16 MiB. Clear, switch to a client, stop or close to discard the displayed metadata. Reports and history exclude the viewer. The viewer reads PE metadata without executing or uploading the selected file. Matching hashes indicate matching content with very high confidence. No decompilation, safety assessment or publisher validation is provided.
+
+## Expected exercise
+Neem Retail has one backup finding from two identical events. Orbit Fitness has its own access review despite using the same event ID. Riverbend School has no telemetry, so its status is unknown. Flagging for review changes only the local practice record. No alerts are sent. No customer accounts should be used.
+
+## Architecture
+Lab dispatches a fixed set of synthetic events. Each client has five preconfigured role identities in its own in-memory space. The manager queues work, the monitor classifies the event, the specialist provides a fixed rule-based recommendation and the reporter reads scoped results. One operator can see every client. Roles share the same Python process. The UI is for a trusted operator. There is no sign-in, separate operating system isolation, model inference, live connector, owner signing, persistent audit or real action engine. 
+
+## Test
+Run python -I -B -X dev -m unittest discover -s tests on a desktop with Tkinter. Tests use temporary exports. Run tests/test_lab.py directly for the optional benchmark. Client simulation uses only the bundled fixture. No real data or tools.
+
+## Status
+Prototype only. Before real use require independent review, tenant infrastructure isolation, authenticated operator access, signed decisions, retention controls, backup recovery, resource limits, service agreements and explicit release approval.
+
+## License
+
+Released under the Apache License, Version 2.0. See [LICENSE](LICENSE).

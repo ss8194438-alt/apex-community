@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+*.sig
+*.pub
+*.exe
+*.dll
+*.zip
+*.txt
