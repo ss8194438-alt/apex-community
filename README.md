@@ -6,6 +6,22 @@ APEX is an offline desktop lab that reviews simulated security events for three 
 
 This preview is for learning and evaluation. It has no live monitoring, AI inference, or production integration.
 
+## See the lab in 20 seconds
+
+![A repeated backup notice becomes one review, a separate client keeps its own alert and a silent school stays unknown](APEX-demo.gif)
+
+[Download MP4](APEX-demo.mp4) · [Pick a starter task](https://github.com/ss8194438-alt/apex-community/issues)
+
+## First contributions
+
+Choose one small change and comment on the matching issue before you start.
+
+1. **Explain duplicate alerts.** Add a table to the expected exercise below. Map the three events in `tests/pilot.json` to their two client findings and explain why the school also has a pending review.
+2. **Test the backup recommendation.** In `tests/test_lab.py` verify that the retail report asks for the last restore point and leaves data loss unconfirmed. Check the fitness report separately for the access recommendation.
+3. **Propose a late backup case.** Use [Teach APEX](TEACH-APEX.md) to describe a delayed report and a confirmed failure. Give each a suggested decision, a false alarm to avoid and a test expectation. A written proposal is enough to start.
+
+Use fictional data only. See [contribution requirements](CONTRIBUTING.md) before opening a pull request.
+
 ## Become a founding contributor
 
 **The first 10 contributors with five substantial accepted contributions earn lifetime access to eligible APEX Premium software features if released.** The benefit lasts for the supported life of those features. Cloud hosting, paid APIs and GPU costs are excluded.
