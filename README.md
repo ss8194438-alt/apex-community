@@ -1,10 +1,20 @@
 # APEX Community Edition | 0.2 offline preview
 
-APEX is a desktop exercise for learning how to review simulated security events for three fictional clients. It uses fixed rules and runs locally. The optional Windows file viewer compares PE headers without running the files.
+APEX is an offline desktop lab that reviews simulated security events for three fictional clients. It uses fixed rules and runs locally. The optional Windows file viewer compares PE headers without running the files.
 
 [Sample report](Preview.html) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Apache License 2.0](LICENSE)
 
 This preview is for learning and evaluation. It has no live monitoring, AI inference, or production integration.
+
+## Become a founding contributor
+
+**The first 10 contributors with five substantial accepted contributions earn lifetime access to eligible APEX Premium software features if released.** The benefit lasts for the supported life of those features. Cloud hosting, paid APIs and GPU costs are excluded.
+
+Earn a project badge on your first accepted contribution, early preview access after three and a verified contribution certificate after five substantial contributions. Help shape the roadmap, opt into public recognition and be considered for future core-team roles and paid opportunities.
+
+**[Read the rewards and eligibility rules](FOUNDERS.md)** · **[Teach APEX defensive security skills](TEACH-APEX.md)**
+
+**Ethical hackers and defenders** can teach APEX to recognize new patterns, reduce false alarms and recommend safer responses. Submit a fictional case, the expected decision and a regression test. APEX uses reviewed rules. It does not automatically train on submissions.
 
 ## Run
 Extract the whole archive. On Windows with Python 3.13 and Tkinter double click patches/Start-APEX.cmd. From the extracted root you can also run python -I -B source/desk.py. Standard library only. No installer, model download, API key, network, background service or admin access is required.
