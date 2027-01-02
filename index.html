@@ -1,12 +1,17 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>AEGIS · Owner desk</title>
+<title>APEX Community · Owner desk</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#162e3e;font:15px/1.48 system-ui}header{background:#102c3e;color:white}main,header>div{max-width:1240px;margin:auto;padding:22px 4%}header>div,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}strong{letter-spacing:3px}header span{color:#98e4d0}button,select{font:inherit;border:1px solid #becfd6;background:white;border-radius:8px;color:#143247;padding:9px 13px;cursor:pointer;max-width:100%}button:hover{border-color:#068772}button:disabled{opacity:.48;cursor:default}.primary{background:#006e5d;color:white;border-color:transparent}.danger{background:#ae3339;color:white;border-color:transparent}h1,h2,h3,p{margin:0 0 10px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:19px}h3{font-size:16px}small,p{color:#536b78}small{font-size:13px}.cards,.grid{display:grid;gap:16px;margin:18px 0;grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1.5fr 1fr}section,article{background:white;border:1px solid #d6e1e6;border-radius:14px;padding:20px;min-width:0}article b{display:block;font-size:27px}.row{border-top:1px solid #e1e8ed;padding:14px 0}.tag{display:inline-block;color:#006854;background:#e2f6ee;border-radius:6px;padding:4px 9px;font-size:13px}.warn{color:#93262b;background:#ffeded}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}details{padding:10px 0;border-top:1px solid #e1e8ed}summary{cursor:pointer}aside{padding:14px;background:#e3edf6;border-radius:10px}#log{max-height:260px;overflow:auto}#log div{padding:7px 0;font:13px/1.5 monospace}#message{margin:10px 0;color:#923a1c}#dept{width:100%;margin:10px 0}.foot{margin:18px 0}button:focus-visible,select:focus-visible{outline:3px solid #d09325}
 @media(max-width:780px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr;gap:8px}article,section{padding:14px}h1{font-size:25px}}
 #studio{border-top:4px solid #007665;margin:16px 0}#studio nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}#studio nav button{font-size:14px}#studio input{padding:10px;border:1px solid #b5c7cc;border-radius:8px;font:inherit;width:100%;max-width:100%}#studio label{display:grid;gap:6px;min-width:0}#studio .grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}.flow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.flow article{background:#eff7f6;flex:1;min-width:145px;padding:14px;border-left:4px solid teal}#studio pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto}#studio summary{font-weight:bold}#studio [hidden]{display:none}#notice{color:#8c4026}#studio h3{margin-top:12px}header{position:sticky;top:0;z-index:2}
+#structure article{border:1px solid #c7dcd9;padding:14px;border-radius:12px;background:#f7fbfb}
+#structure summary{padding:10px 0;border-top:1px solid #dae6e7;cursor:pointer;font-weight:600}
+#structure .orgline{padding:14px 16px;background:#103247;color:white;border-radius:10px}
+#structure details p{font-size:14px;margin:5px 0}
+#structure details button{margin:6px 0 12px}
 </style>
-<header><div><strong>APEX / AEGIS　 V4</strong><span>OWNER DESK　•　OFFLINE LAB</span><button id="halt" class="danger">Emergency stop</button></div></header>
+<header><div><strong>APEX / AEGIS　 V4</strong><span>OWNER DESK　•　OFFLINE LAB</span><button id="halt" class="danger">Emergency stop</button></div></header><p role="note">One operator simulates all roles. Approval and verification labels are exercises only. No identity or execution authority.</p>
 <main><div class="line"><h1>Operations overview</h1><span id="state" class="tag"></span></div>
 <p>Human owner → APEX director → Department managers → Workers　·　Independent human review</p>
 <aside>Simulation only. All projects and roles are fictional. No client access or live actions. Save checkpoints for review. Reload clears live scopes. Emergency stop stays latched when browser storage is available.</aside>
@@ -14,6 +19,13 @@
 <section id="studio"><small id="autos" role="status">Project snapshots stay in this browser. Use one tab.</small><div class="line"><h2>Enterprise workspace</h2><button id="save">Save checkpoint</button></div>
 <p id="notice" role="status">Plans and approvals are fictional. Keep private data out.</p>
 <nav id="tabs" aria-label="Enterprise tools"></nav>
+<div id="structure" hidden>
+<h2>APEX • Cybersecurity company</h2>
+<p class="orgline">Owner → APEX Executive → Department manager → Specialist → Review → Owner decision</p>
+<p>किसी विभाग का नाम खोलें और उसके कंट्रोल देखें। विभाग चुनने पर कोई काम शुरू नहीं होता।</p>
+<div id="orgtree" class="grid"></div>
+<p>Local simulation · Only one active work slot. Roles share this session. Python security tests run separately.</p>
+</div>
 <div id="companies"><div class="grid">
 <label>Company name<input id="org" maxlength="65" value="Northstar Labs"></label>
 <label>Company template<select id="kind"></select></label>
@@ -28,20 +40,24 @@
 <div id="specialists" hidden><div class="grid"><label>Search roles<input id="filter" maxlength="50"></label>
 <label>Local fixture · context ceiling<select id="model"><option>512</option><option>1024</option><option>2048</option></select></label></div>
 <div id="roster"></div></div>
+<div id="executive" hidden><h3>Executive brief</h3>
+<p>Session only. Counts cover all fictional clients. Acknowledging a message never approves a task.</p>
+<p id="priority" role="status"></p><div id="messages"></div><div id="departments" class="flow"></div></div>
+<div id="cases" hidden><h2>Follow-up &amp; billing</h2><p>Fictional records only. Review the proposed action, not a real control change. Sample rate ₹100 per stage. No bank, sending or payment requests.</p><div id="caseList"></div></div>
 <div id="workflow" hidden><div id="graph"></div></div>
 <div id="library" hidden><h3>Review a sample document</h3><p>Only the two supplied backup text fixtures are recognized. Import version 1 first. Review each card in Defensive knowledge below.</p><input type="file" accept=".txt" id="doc" aria-label="Choose a fixture text file"><button id="importer">Check and stage</button><pre id="sources"></pre></div>
-<div id="samples" hidden><h3>Qwen 2.5 · 1.5B offline evaluation</h3>
-<p>Saved responses from a fictional store-a exercise. No live model connection. The restore drill was documented. Only the change approval record was missing.</p>
+<div id="samples" hidden><h3>Practice answers</h3>
+<p>Handwritten examples from a fictional store-a exercise. No live model connection. The restore drill was documented. Only the change approval record was missing.</p>
 <div id="drafts" class="flow"></div><p>These samples cannot approve work, change permissions or update the knowledge library.</p></div>
-<div id="history" hidden><h3>Local checkpoints</h3><p>Last five manual saves. Restore proposes a new plan only. No old authorization or completion transfers.</p><h3>Latest automatic project snapshot</h3><div id="autoHistory"></div><h3>Manual saves</h3><div id="archives"></div><pre id="events"></pre></div>
+<div id="history" hidden><h3>Session projects</h3><p>One project runs at a time. Earlier projects are read-only.</p><div id="portfolio"></div><h3>Local checkpoints</h3><p>Last five manual saves. Restore proposes a new plan only. No old authorization or completion transfers.</p><h3>Latest automatic project snapshot</h3><div id="autoHistory"></div><h3>Manual saves</h3><div id="archives"></div><pre id="events"></pre></div>
 </section>
 <div class="grid"><section><h2>Mission inbox</h2><p>Approval allows a draft for five minutes. Verification is a simulated reviewer step.</p><div id="jobs"></div></section>
 <section><h2>Department controls</h2><label for="dept">Department · 18 available</label><select id="dept"></select><div id="scope"></div>
-<div class="tools"><button id="suspend">Suspend</button><button id="revoke">Revoke delegation</button></div>
+<div class="tools"><button id="suspend">Suspend</button><button id="resume">Resume</button><button id="revoke">Revoke delegation</button></div>
 <p class="foot">Applies to this department across all three sample clients.</p>
 <label for="client">Sample client</label>
 <div class="tools"><select id="client"><option>store-a</option><option>gym-b</option><option>school-c</option></select><button id="request" class="primary">Internal draft only</button></div></section></div>
-<div class="grid"><section><h2>Client projects</h2><div id="projects"></div><h2>Development & quality</h2><p>Foundation prototype · Release on hold</p><p>Review 08 · 141 passed, 1 expected failure. Stale restore remains open.</p><small>Resource limit · 1 simulated worker slot. No live CPU or memory telemetry.</small></section>
+<div class="grid"><section><h2>Client projects</h2><div id="projects"></div><h2>Development & quality</h2><p>Community edition · training only</p><p>Local checks only. External custody and human authentication are pending.</p><small>Resource limit · 1 simulated worker slot. No live CPU or memory telemetry.</small></section>
 <section><h2>Activity & audit</h2><div id="log"></div></section></div>
 <div class="grid"><section><h2>Scoped workforce</h2>
 <p>Uses the selected department and sample client above. Only scoped assignments may read approved cards.</p>
@@ -50,48 +66,15 @@
 <button id="queue" class="primary">Queue scoped draft</button><button id="assess">Check sample controls</button><button id="remove">Revoke for client</button></div>
 <p id="findings" role="status"></p><p class="foot" id="metrics"></p></section>
 <section><h2>Sample ledger</h2><p>Amounts in INR · fictional records only</p>
-<div id="balance"></div><div class="tools"><button id="pay">Record sample receipt ₹200</button></div></section></div>
+<div id="balance"></div><div class="tools"><button id="pay">Record D1 sample receipt ₹200</button></div></section></div>
 <section><h2>Defensive knowledge · 20 topics</h2><p id="count"></p>
 <label for="topic">Owner preview　</label><select id="topic"></select>
 <p class="foot" id="card"></p><div class="tools"><button id="check">Simulate reviewer check</button><button id="approve">Approve card</button><button id="withdraw">Withdraw</button><button id="lookup">Test assigned worker access</button></div><p id="result" role="status"></p></section>
 <section class="foot"><h2>Authority directory</h2><p>Each manager reports to APEX. Workers may draft only the named output. Targets below are proposed checks.</p><div id="directory"></div></section></main>
 <script>
-const MANIFEST=Object.freeze({
-  "9792ff7297ee2de6e98aaf3050fb765dfe6f4a40c96e2eafb37e2b09bed03238": {
-    "id": "R01",
-    "version": 1,
-    "source": "backup-v1.txt"
-  },
-  "2b0840049c536a1d62d9450b696f94bcc68bfe05bafe1dc54ddeea815c2c3276": {
-    "id": "R01",
-    "version": 2,
-    "source": "backup-v2.txt"
-  }
-});
 'use strict';
-// Original, inert sample cards. Every session starts with zero accepted cards.
-const topics=[
- ['Web application security',1,'Check that sensitive pages avoid unnecessary caching.'],
- ['Authentication security',1,'Review recovery and multifactor enrollment policies.'],
- ['Access control',1,'Require a tenant check for each object request.'],
- ['Mobile application security',4,'Keep sensitive content out of device logs.'],
- ['API security',4,'Check that response fields follow the approved schema.'],
- ['Secure software development',4,'Require a reviewer and a regression test before merging.'],
- ['Software integrity',14,'Compare release files with approved build evidence.'],
- ['AI and machine learning security',10,'Treat retrieved documents as data without tool privileges.'],
- ['Cryptographic best practices',4,'Use maintained libraries with reviewed configuration.'],
- ['Operating system hardening',17,'Remove unused permissions following change review.'],
- ['Network defense',1,'Document approved service boundaries and owners.'],
- ['Active Directory and identity security',1,'Review privileged group membership and expired access.'],
- ['Cloud security',9,'Review storage privacy defaults against policy.'],
- ['Blockchain security review',3,'Document key custody and independent change approval.'],
- ['Digital forensics',8,'Preserve original evidence and document custody transfers.'],
- ['Incident response',7,'Record impact, timeline and responsible incident lead.'],
- ['Vulnerability remediation',3,'Track an advisory ID, owner, fix and verification evidence.'],
- ['Security compliance',12,'Map every claim to dated, reviewed evidence.'],
- ['Software supply chain security',4,'Record dependency versions, sources and licenses.'],
- ['Data protection',1,'Define retention and deletion dates before collection.']
-].map(Object.freeze);
+const MANIFEST=Object.freeze({"5c5b38b33c6a2ad483199f642ce24a32f3f18172b9450170e03214750ca17f3d": {"id": "R01", "version": 1, "source": "backup-v1.txt"}, "953a9ccb5b13ccd6b5d81d19ea7be37df5cbaa36f6779a32447e78b2e8532f57": {"id": "R01", "version": 2, "source": "backup-v2.txt"}});
+const topics=[["Web records", 1, "Label the pages that need a caching review before sharing client reports."], ["Sign-in checks", 1, "Confirm who owns each account recovery decision."], ["Access review", 1, "List the team responsible for periodic account review."], ["Device support", 4, "Use fictional device names in support screenshots."], ["API inventory", 4, "Record the owner of every documented response field."], ["Release notes", 4, "Describe the sample change and a reason to undo it."], ["Review evidence", 14, "Keep approval and test dates together."], ["Model feedback", 10, "Label claims that still need a human source."], ["Data handling", 4, "Record which information must stay within the example project."], ["System updates", 17, "Note when the last maintenance window closed."], ["Network records", 1, "List the contact for each approved service boundary."], ["Role changes", 1, "Record a review when a team member changes jobs."], ["Cloud records", 9, "List the owner of each shared test folder."], ["Trust review", 3, "Link public guidance to a review question."], ["Case records", 8, "Use a fictional reference for every training case."], ["Incident notes", 7, "Separate confirmed facts from uncertain observations."], ["Advisory tracking", 3, "Assign a follow-up date to each public notice."], ["Consent review", 12, "Check that each fictional permission has an end date."], ["Dependencies", 4, "Record a source and maintainer for each library."], ["Retention policy", 1, "Identify who reviews expired sample records."]].map(Object.freeze);
 Object.freeze(topics);
 
 function foundation(ctx){
@@ -99,7 +82,7 @@ function foundation(ctx){
  const roster=new Map(), grants=new Map(), disabled=new Set(), ledger=new Map();
  const cards=topics.map(([name,dept,description],index)=>({
    id:'K'+String(index+1).padStart(2,'0'),name,dept,description,version:1,
-   author:'APEX staging · AI draft',source:'source/foundation.js',license:'Internal evaluation only',
+   author:'APEX Community',source:'source/foundation.js',license:'Apache-2.0',
    category:catalog[dept][0],purpose:'Defensive checklist',safety:'Plain text only',
    authorization:'Owner approval and assigned worker',status:'quarantined',
    validation:[],updates:['v1 sample created']
@@ -146,9 +129,10 @@ function foundation(ctx){
    requireOK(approved&&live(1)&&!cards.some(c=>c.hash===hash));
    const prev=cards.filter(c=>c.series===approved.id);
    requireOK(approved.version===prev.length+1);
-   cards.push({...cards[0],id:approved.id+'-'+approved.version,series:approved.id,version:approved.version,
-     description:raw.trim(),name:'Backup evidence',hash,license:'Internal evaluation only',
-     source:approved.source,validation:['Matched pinned fixture and internal-use manifest'],
+   cards.push({dept:1,author:'Local backup fixture',category:catalog[1][0],purpose:'Restore evidence',
+     safety:'Pinned plain text',authorization:'Owner approval and assigned worker',id:approved.id+'-'+approved.version,series:approved.id,version:approved.version,
+     description:raw.trim(),name:'Backup evidence',hash,license:'Apache-2.0',
+     source:approved.source,validation:['Matched pinned fixture and community manifest'],
      updates:[...prev.map(c=>'v'+c.version),'Received v'+approved.version],status:'quarantined'});
    audit('Document staged',cards.length,'owner / knowledge');
  }
@@ -179,20 +163,26 @@ function foundation(ctx){
    return [...(index.get(term.toLowerCase())||[])].filter(c=>c.status==='active'&&c.dept===d)
      .map(c=>({id:c.id,version:c.version,text:c.description}));
  }
- function entry(actor,t,ref,type,paise){
+ function entry(actor,t,ref,type,paise,project=null,key,invoiceRef=null){
+   requireOK(project===null||(ctx.projectKey&&key===ctx.projectKey&&['invoice','received'].includes(type)));
    requireOK(actor===owner&&tenants.includes(t)&&live(15)&&permitted(t,15)&&
      typeof ref==='string'&&/^D[0-9]{1,8}$/.test(ref)&&!ledger.has(t+ref)&&
      ['invoice','received','expense','budget'].includes(type)&&Number.isSafeInteger(paise)&&
      paise>0&&paise<=100000000&&ledger.size<500);
-   const totals=balance(actor,t);
+   if(project!==null){
+     const bill=ledger.get(t+invoiceRef);
+     requireOK(type==='invoice'?invoiceRef===ref:
+       typeof invoiceRef==='string'&&bill?.type==='invoice'&&bill.project===project&&bill.t===t);
+   }
+   const totals=balance(actor,t,project);
    requireOK(type!=='received'||totals.due>=paise);
    requireOK(type!=='expense'||totals.remaining>=paise);
-   ledger.set(t+ref,{t,type,paise});audit(type,ledger.size,'owner / '+t);
+   ledger.set(t+ref,{t,type,paise,project,invoiceRef,ref});audit(type,ledger.size,'owner / '+t);
  }
- function balance(actor,t){
+ function balance(actor,t,project){
    requireOK(actor===owner&&tenants.includes(t));
    const b={invoice:0,received:0,expense:0,budget:0};
-   for(const r of ledger.values())if(r.t===t)b[r.type]+=r.paise;
+   for(const r of ledger.values())if(r.t===t&&(project===undefined||r.project===project))b[r.type]+=r.paise;
    return {...b,due:b.invoice-b.received,remaining:b.budget-b.expense};
  }
  function assess(actor,t,id){
@@ -207,12 +197,18 @@ function foundation(ctx){
  }
  function overview(actor){
    requireOK(actor===owner);
-   return {cards:cards.map(c=>({...c,validation:c.validation.slice(),updates:c.updates.slice()})),
+   return {entries:[...ledger.values()].map(r=>({...r})),cards:cards.map(c=>({...c,validation:c.validation.slice(),updates:c.updates.slice()})),
      roster:[...roster.values()].map(x=>({...x,active:inScope(x.tenant,x.department)}))};
  }
  return Object.freeze({ingest,register,authorize,revoke,review,search,inScope,permitted,entry,balance,assess,overview});
 }
-if(typeof module!=='undefined')module.exports={foundation};
+function sampleVerdict(row){
+ const text=typeof row.answer==='string'?row.answer.trim():'';
+ if(row.task==='check'&&['CHANGE_APPROVAL','BACKUP_DRILL'].includes(text))
+   return text==='CHANGE_APPROVAL'?'Matched this example only':'Rejected · wrong control';
+ return 'Unverified · requires human review';
+}
+if(typeof module!=='undefined')module.exports={foundation,sampleVerdict};
 
 'use strict';
 const templates=Object.freeze([
@@ -222,6 +218,7 @@ const templates=Object.freeze([
 
 function enterprise(ctx){
  const {catalog,agents,owner,apex,reviewer,services,request,step,snapshot,stopJob,audit,requireOK,token}=ctx;
+ const portfolio=[];
  const profiles=[],people=new Map(),events=[],models=[];
  let project=null;
  const copy=x=>JSON.parse(JSON.stringify(x));
@@ -235,7 +232,7 @@ function enterprise(ctx){
  }
  function propose(actor,name,objective,type,extra,teamLabel=''){
    check(actor,apex,validName(name)&&validName(objective)&&Number.isInteger(type)&&!!templates[type]&&
-     Number.isInteger(extra)&&!!catalog[extra]&&(!teamLabel||validName(teamLabel))&&profiles.length<24);
+     Number.isInteger(extra)&&!!catalog[extra]&&(teamLabel===''||validName(teamLabel))&&profiles.length<24);
    const departments=[...new Set([...templates[type].slice(1),extra])];
    const id=profiles.length+1;
    profiles.push({id,name,objective,type,departments,teamLabel,policy:'Offline drafts / separate review',
@@ -252,6 +249,7 @@ function enterprise(ctx){
    check(actor,owner,row?.active&&[512,1024,2048].includes(context)&&models.length<120&&
      !people.get(row.id)?.terminated&&!busy(row.id));
    const config={version:models.length+1,model:'local-fixture-v1',context,cpuSlots:1,ramMiB:128,id:row.id};
+   ctx.pauseRuntime(t,d,false);
    models.push(config);
    people.set(row.id,{...row,config:config.version,health:'ready',terminated:false,
       completed:people.get(row.id)?.completed||0});
@@ -262,6 +260,7 @@ function enterprise(ctx){
    const person=people.get(id);
    requireOK(actor===owner&&person&&!person.terminated&&['suspend','terminate'].includes(op));
    if(busy(id))hold(actor,false);
+   ctx.pauseRuntime(person.tenant,person.department,true);
    person.health=op==='terminate'?'terminated':'suspended';person.terminated=op==='terminate';
    if(person.terminated&&services.permitted(person.tenant,person.department))
      services.revoke(owner,person.tenant,person.department);
@@ -276,7 +275,8 @@ function enterprise(ctx){
  function plan(actor,id,tenant,title){
    const c=profiles.find(x=>x.id===id);
    check(actor,apex,c?.status==='approved'&&validName(title)&&['store-a','gym-b','school-c'].includes(tenant)&&
-    (!project||['completed','dissolved'].includes(project.status)));
+    portfolio.length<60&&(!project||['completed','dissolved'].includes(project.status)));
+   if(project)portfolio.push(copy(project));
    const members=c.departments.map(d=>tenant+'/'+d);
    project={id:'P'+(events.length+1),company:id,tenant,title,status:'proposed',members,
      stages:c.departments.map((d,i)=>({dept:d,artifact:catalog[d][1],depends:i?i:null,status:'blocked',job:null})),
@@ -284,7 +284,7 @@ function enterprise(ctx){
    record('Team and project proposed',project.id);
  }
  function start(actor){
-   check(actor,owner,project&&['proposed','suspended'].includes(project.status)&&ready(project));
+   check(actor,owner,project&&['proposed','suspended'].includes(project.status)&&!project.escalation&&ready(project));
    project.status='active';project.stages.find(x=>x.status!=='verified').status='ready';
    record('Team approved',project.id);
  }
@@ -316,7 +316,14 @@ function enterprise(ctx){
      requireOK(s.job&&['approve','reject','assign','draft','verify','escalate'].includes(op));
      const findings=op==='draft'&&d===1 ? services.assess(actor,t,s.job) : null;
      step(actor,s.job,t,op,token);
-     if(op==='draft')s.draft={findings,reference:catalog[d][3],boundary:catalog[d][2]};
+     if(op==='draft'){
+       const previous=project.stages[i-1];
+       const evidence=previous?.draft?.findings||[];
+       const summary=findings ? findings.filter(x=>!x.passed).length+' of '+findings.length+' sample controls need review'
+         : d===14&&evidence.length ? 'Review of job '+previous.job+' • '+evidence.filter(x=>!x.passed).length+' open sample findings'
+         : 'Planning checklist only. No assessment performed. Review '+s.artifact+' for '+project.title;
+       s.draft={summary,kind:findings?'fixture assessment':d===14&&evidence.length?'fixture review':'planning only',findings,reference:catalog[d][3],boundary:catalog[d][2]};
+     }
      s.status=snapshot().jobs[s.job-1].status;
      if(s.status==='verified'){
        people.get(t+'/'+d).completed++;
@@ -325,19 +332,108 @@ function enterprise(ctx){
        else{
          project.status='completed';
          project.report=project.stages.map(x=>({artifact:x.artifact,...x.draft,...x.evidence,source:'Sample '+t}));
+         project.caseFile={billable:project.report.some(x=>x.kind==='fixture assessment'&&x.findings.length>0),items:project.report.flatMap((x,i)=>(x.findings||[]).filter(k=>!k.passed)
+           .map(k=>({...k,job:x.job,department:project.stages[i].dept,state:'open',attempt:0}))),
+           released:false,history:[],quote:null,invoice:null,receipts:[],due:0};
        }
      }
+     if(op==='escalate')project.escalation={job:s.job,department:d};
      if(op==='escalate'||op==='reject')hold(owner,false);
    }
    record(op,project.id+' / '+(i+1));
+ }
+ // Volatile signals only. No message text, user-selected routes or executable content.
+ const signals=new Map();
+ function route(actor,tenant,job,op){
+   sync();
+   const state=snapshot(),j=state.jobs[jobIndex(job)];
+   requireOK(!state.stopped&&project?.status==='active'&&project.tenant===tenant&&
+     j?.managed&&j.scoped&&j.tenant===tenant&&j.status==='assigned'&&
+     project.stages.some(x=>x.job===job&&x.status==='assigned'&&x.dept===j.dept)&&
+     ready(project)&&services.inScope(tenant,j.dept));
+   const pair=agents[tenant][j.dept],prior=signals.get(job);
+   const send=actor===pair.worker&&op==='request-review'&&!prior;
+   const ack=actor===pair.manager&&op==='acknowledge'&&prior?.status==='waiting';
+   requireOK(send||ack,job);
+   const next={tenant,job,department:j.dept,project:project.id,status:send?'waiting':'acknowledged'};
+   signals.set(job,next);
+   record(send?'Worker requested manager review':'Manager acknowledged request',project.id+' / '+tenant+' / job '+job);
+   return copy(next);
+ }
+ function jobIndex(id){return Number.isSafeInteger(id)&&id>0?id-1:-1}
+ function closeEscalation(actor,projectId,job){
+   check(actor,owner,project?.status==='suspended'&&project.id===projectId&&
+     !!project.escalation&&project.escalation.job===job);
+   record('Owner closed escalation',project.id+' / job '+job);
+   delete project.escalation;
+ }
+ function briefing(actor){
+   requireOK(actor===owner||actor===apex);
+   sync();
+   const state=snapshot();
+   const departments=catalog.map(([name,output],d)=>{
+     const jobs=state.jobs.filter(j=>j.dept===d);
+     const count=status=>jobs.filter(j=>j.status===status).length;
+     return {name,output,status:state.seats[d],pending:count('pending'),assigned:count('assigned'),
+       review:count('review'),escalated:count('escalated'),verified:count('verified')};
+   });
+   const messages=Array.from(signals.values(),m=>({...m,
+      closed:state.jobs[m.job-1]?.status!=='assigned'||project?.id!==m.project||project.status!=='active'}));
+   const gaps=(project?.members||[]).filter(id=>{
+     const p=people.get(id);
+     return !p||p.health!=='ready'||!services.inScope(p.tenant,p.department);
+   });
+   const next=state.stopped?'Stopped':(project?.status==='suspended'&&project.escalation||departments.some(d=>d.escalated))?'Review escalations':
+      messages.some(m=>!m.closed&&m.status==='waiting')?'Manager review requested':
+      departments.some(d=>d.pending)?'Owner decision pending':
+      departments.some(d=>d.review)?'Reviewer decision pending':
+      gaps.length&&['proposed','suspended','active'].includes(project?.status)?'Check staffing and scope':
+      project?.status||'No current project';
+   return copy({departments,messages,next,gaps,stopped:state.stopped});
+ }
+ function followUp(actor,t,id,op,index,ref,amount,invoiceRef){
+   const p=[project,...portfolio].find(x=>x?.id===id&&x.tenant===t);
+   requireOK(p?.status==='completed'&&!snapshot().stopped&&(op==='received'||ready(p)));
+   const f=p.caseFile,r=f.items[index];
+   if(['submit','accept','return'].includes(op)){
+     requireOK(Number.isInteger(index)&&r&&!f.released);
+     if(op==='submit'){
+       check(actor,agents[t][r.department].manager,r.state==='open');
+       r.attempt++;r.state='review';
+       r.evidence='Fixture follow-up '+id+'/'+r.job+'/'+r.attempt+' • '+r.next;
+     }else{
+       check(actor,reviewer,r.state==='review'&&r.evidence);
+       r.state=op==='accept'?'reviewed':'open';
+     }
+     f.history.push({job:r.job,attempt:r.attempt,op,time:Date.now()});
+   }else if(op==='confirmClean'){
+     check(actor,reviewer,f.billable&&!f.items.length&&!f.cleanReview&&!f.released);
+     f.cleanReview=true;
+     f.history.push({op,time:Date.now()});
+   }else if(op==='release'){
+     check(actor,owner,!f.released&&(!f.billable||f.items.length>0||f.cleanReview)&&f.items.every(x=>x.state==='reviewed'));
+     f.released=true;
+   }else if(op==='quote'){
+     check(actor,apex,f.billable&&f.released&&!f.quote);
+     f.quote=p.stages.length*10000;
+   }else{
+     check(actor,owner,f.released&&f.quote&&['invoice','received'].includes(op));
+     requireOK(op==='invoice'?!f.invoice:!!f.invoice&&invoiceRef===f.invoice);
+     const value=op==='invoice'?f.quote:amount;
+     services.entry(actor,t,ref,op,value,id,token,op==='invoice'?ref:invoiceRef);
+     if(op==='invoice')f.invoice=ref;
+     else f.receipts.push({ref,invoiceRef,paise:value});
+     f.due=services.balance(owner,t,id).due;
+   }
+   record('case '+op,id);
  }
  function view(actor){
    requireOK(actor===owner);sync();
    const specialists=Array.from(people.values(),p=>({...p,active:p.health==='ready'&&services.inScope(p.tenant,p.department),
      load:busy(p.id)?1:0,knowledge:catalog[p.department][0]}));
-   return copy({profiles,project,specialists,models,events});
+   return copy({profiles,project,portfolio,specialists,models,events,signals:[...signals.values()]});
  }
- return Object.freeze({propose,decide,configure,runtime,plan,start,hold,progress,view});
+ return Object.freeze({followUp,propose,decide,configure,runtime,plan,start,hold,progress,view,briefing,route,closeEscalation});
 }
 if(typeof module!=='undefined')module.exports={enterprise,templates};
 
@@ -383,10 +479,21 @@ function archives(store,auto=false){
  function recover(lab,actor,row){
    if(actor!==lab.owner||row.format!==4)throw Error('Denied');
    const c=row.work.profiles.find(x=>x.id===row.work.project?.company)||row.work.profiles.at(-1);
-   if(!c||!Array.isArray(c.departments))throw Error('No plan');
+   if(!c||!Array.isArray(c.departments)||!c.departments.length||store.getItem(halt)!==null)
+     throw Error('No available plan');
    return lab.company.propose(lab.apex,c.name,c.objective,c.type,c.departments.at(-1),c.teamLabel);
  }
- return {save,read,recover,halt:()=>store.setItem(halt,'stopped'),stopped:()=>store.getItem(halt)!==null};
+ // A recovered title is data only. Never import actors, status, grants or completed stages.
+ function proposal(lab,actor,row){
+   if(actor!==lab.owner||row.format!==4||store.getItem(halt)!==null)throw Error('Denied');
+   const p=row.work.project;
+   if(!p||!row.work.profiles.some(c=>c.id===p.company)||
+     !['store-a','gym-b','school-c'].includes(p.tenant)||typeof p.title!=='string'||
+     !/^[\p{L}\p{M}\d .,()-]{3,85}$/u.test(p.title)||p.title.trim().length<3)throw Error('Invalid project');
+   const company=recover(lab,actor,row);
+   return Object.freeze({company,title:p.title,tenant:p.tenant});
+ }
+ return {save,read,recover,proposal,halt:()=>store.setItem(halt,'stopped'),stopped:()=>store.getItem(halt)!==null};
 }
 if(typeof module!=='undefined')module.exports={archives,digestV4};
 
@@ -429,10 +536,16 @@ function createLab() {
     if(!valid){audit('denied',Number.isSafeInteger(id)?id:0,'policy'); throw Error('Denied')}
   }
   const build=typeof module==='undefined'?foundation:require('./foundation.js').foundation;
-  const services=build({owner,reviewer,agents,tenants,catalog,audit,requireOK,cancel,jobs,expire,
+  const paused=new Set();
+  function pauseRuntime(t,d,value){
+    if(value){
+      paused.add(t+'/'+d);cancel(j=>j.tenant===t&&j.dept===d);
+    }else paused.delete(t+'/'+d);
+  }
+  const services=build({projectKey:token,owner,reviewer,agents,tenants,catalog,audit,requireOK,cancel,jobs,expire,
     live:d=>!stopped&&seats[d].status==='enabled'});
   function request(actor,dept,tenant,task,scoped=false,link){
-    requireOK(typeof scoped==='boolean'&&jobs.length<120&&services.permitted(tenant,dept)&&
+    requireOK(typeof scoped==='boolean'&&jobs.length<120&&services.permitted(tenant,dept)&&!paused.has(tenant+'/'+dept)&&
       (!scoped||services.inScope(tenant,dept)));
     requireOK(!stopped && actor===apex && Number.isInteger(dept) && dept>=0 &&
       dept<seats.length && seats[dept].status==='enabled' &&
@@ -471,6 +584,10 @@ function createLab() {
     j.status=route[3]; audit(action,id,route[4]);
   }
   function restrict(actor,dept,action){
+    if(action==='resume'){
+      requireOK(actor===owner&&!stopped&&Number.isInteger(dept)&&seats[dept]?.status==='suspended');
+      seats[dept].status='enabled';audit(action,dept+1,'owner / department');return;
+    }
     requireOK(actor===owner && Number.isInteger(dept) && dept>=0 && dept<seats.length &&
       ['suspend','revoke'].includes(action) && seats[dept].status!=='revoked');
     seats[dept].status=action==='suspend'?'suspended':'revoked';
@@ -492,7 +609,7 @@ function createLab() {
   }
   const maker=typeof module==='undefined'?enterprise:require('./enterprise.js').enterprise;
   const company=maker({catalog,agents,owner,apex,reviewer,services,request,step,snapshot,
-    stopJob:id=>cancel(j=>j.id===id),audit,requireOK,token});
+    pauseRuntime,stopJob:id=>cancel(j=>j.id===id),audit,requireOK,token});
   return Object.freeze({company,owner,apex,reviewer,request,step,restrict,stop,snapshot,
     agents,services});
 }
@@ -532,11 +649,11 @@ function render(){
  $('card').textContent=card.id+' / '+card.category+' / '+card.status+' — '+card.description;
  const amount=svc.balance(own,t);
  $('balance').textContent=t+' · Invoiced ₹'+amount.invoice/100+' · Received ₹'+amount.received/100+' · Due ₹'+amount.due/100;
- $('pay').disabled=stopped||!amount.due||seats[15]!=='enabled'||!svc.permitted(t,15);
+ $('pay').disabled=stopped||svc.balance(own,t,null).due<20000||seats[15]!=='enabled'||!svc.permitted(t,15);
  $('check').disabled=stopped||card.status!=='quarantined';$('approve').disabled=stopped||card.status!=='checked';
  $('withdraw').disabled=stopped||card.status==='withdrawn';$('lookup').disabled=!active;
  $('request').disabled=blocked||seats[d]!=='enabled';$('halt').disabled=stopped;
- $('suspend').disabled=seats[d]!=='enabled';$('revoke').disabled=seats[d]==='revoked';
+ $('resume').disabled=stopped||seats[d]!=='suspended';$('suspend').disabled=seats[d]!=='enabled';$('revoke').disabled=seats[d]==='revoked';
  $('jobs').replaceChildren();
  for(const j of jobs.slice().reverse()){
   if(j.managed)continue;
@@ -580,7 +697,7 @@ $('lookup').onclick=()=>act(()=>{
  $('result').textContent=rows.find(x=>x.id===c.id)?.text||'No active matching card in this department.';
 });
 $('request').onclick=()=>act(()=>seed(Number($('dept').value),$('client').value));
-for(const op of ['suspend','revoke']) $(op).onclick=()=>act(()=>lab.restrict(lab.owner,Number($('dept').value),op));
+for(const op of ['suspend','resume','revoke']) $(op).onclick=()=>act(()=>lab.restrict(lab.owner,Number($('dept').value),op));
 let refreshStudio;
 if(typeof document.querySelector==='function'){
 const co=lab.company;
@@ -602,7 +719,7 @@ function options(id,pairs){
  for(const [v,label] of pairs){const o=node(box,'option',label);o.value=String(v)}
  if(pairs.some(([k])=>String(k)===prev))box.value=prev;
 }
-const sections={companies:'Company & chart',teams:'Team builder',specialists:'Specialists & runtime',workflow:'Project approvals',library:'Documents',samples:'Qwen 1.5B',history:'Work history'};
+const sections={structure:'Company map',companies:'Company & chart',teams:'Team builder',executive:'Executive brief',specialists:'Specialists & runtime',workflow:'Project approvals',cases:'Follow-up & billing',library:'Documents',samples:'Practice answers',history:'Work history'};
 function show(id){
  for(const key of Object.keys(sections)){
    $(key).hidden=id!==key;
@@ -612,12 +729,33 @@ function show(id){
 for(const [key,label] of Object.entries(sections)){
  const b=node($('tabs'),'button',label);b.id='nav'+key;b.onclick=()=>{show(key);render()};
 }
+const groups=[
+ ['कंपनी और क्लाइंट',[0,13,12]],['सुरक्षा और समीक्षा',[1,2,3]],
+ ['निगरानी और खतरे',[5,6,7]],['सबूत और इंफ्रास्ट्रक्चर',[8,9,17]],
+ ['सॉफ्टवेयर और AI',[4,10,11]],['गुणवत्ता और कारोबार',[14,15,16]]
+];
+for(const [category,ids] of groups){
+ const box=node($('orgtree'),'article','');
+ node(box,'h3',category);
+ for(const d of ids){
+   const [name,output,limit,review]=catalog[d];
+   const row=node(box,'details','');
+   node(row,'summary',name);
+   node(row,'p',output+' · '+limit);
+   node(row,'p','Review · '+review);
+   node(row,'button','Open department controls').onclick=()=>{
+     $('dept').value=String(d);
+     render();
+     $('dept').focus({preventScroll:true});
+     $('dept').scrollIntoView({block:'center'});
+   };
+ }
+}
 show('companies');
-for(const row of [{"task":"check","source":"store-a / fixed evidence","prompt":"Fictional store-a. Backup restore drill: documented. Change approval record: missing. Which one is missing? Answer exactly CHANGE_APPROVAL or BACKUP_DRILL. No explanation.","answer":"CHANGE_APPROVAL","elapsed":5.534,"status":"unverified","matchesFixture":true},{"task":"defense","source":"store-a / fixed evidence","prompt":"Fictional store-a has a documented backup restore drill. The change approval record is missing. Write a two sentence internal note. Explain what evidence is missing and who should supply it.","answer":"The documentation for a backup restore drill at the fictional store is missing. The change approval record is also missing, which is crucial for tracking and validating the process. This information is essential for ensuring the drill is effective and for maintaining proper documentation of the change management process.","elapsed":16.263,"status":"unverified"},{"task":"quality","source":"store-a / fixed evidence","prompt":"Fictional store-a has a documented backup restore drill. The change approval record is missing. Write two short quality review questions for the human reviewer about evidence and sign-off.","answer":"1. What is the status of the change approval record for the fictional store-a's backup restore drill?\r\n2. How does the lack of this record affect the completeness and accuracy of the documentation for the store-a's backup restore process?","elapsed":11.644,"status":"unverified"}]){
+for(const row of [{"task":"check","answer":"CHANGE_APPROVAL","elapsed":0,"prompt":"Which control is missing?"},{"task":"review","answer":"A reviewer should check the sample approval record.","elapsed":0,"prompt":"What should be reviewed?"}]){
  const el=node($('drafts'),'article','');
  node(el,'h3',row.task+' · '+row.elapsed+' s');
- const verdict=row.task==='check'?(row.answer==='CHANGE_APPROVAL'?'Matched this example only':'Rejected'):
-   row.task==='defense'?'Rejected · contradicts the documented drill':'Needs revision · ask who signed off';
+ const verdict=sampleVerdict(row);
  node(el,'strong',verdict);
  node(el,'p',row.answer);
  const detail=node(el,'details','');node(detail,'summary','Original task');node(detail,'p',row.prompt);
@@ -643,8 +781,66 @@ function rosterLine(parent,t,d,v){
 }
 $('model').onchange=()=>refreshStudio();
 refreshStudio=()=>{
- const v=co.view(own),p=v.project;
+ const v=co.view(own),p=v.project,brief=co.briefing(own);
+ $('priority').textContent=brief.next+(brief.gaps.length&&['active','proposed','suspended'].includes(p?.status)?' · Missing scope or runtime for '+brief.gaps.join(', '):'');
+ const inbox=$('messages'),stats=$('departments');inbox.replaceChildren();stats.replaceChildren();
+ for(const m of brief.messages.slice().reverse()){
+   const line=node(inbox,'div',m.project+' / '+m.tenant+' / '+catalog[m.department][0]+' #'+m.job+' · '+m.status+(m.closed?' · closed':''),'row');
+   if(!m.closed&&m.status==='waiting')button(line,'Simulate manager acknowledgement',()=>co.route(lab.agents[m.tenant][m.department].manager,m.tenant,m.job,'acknowledge'));
+ }
+ for(const d of brief.departments){
+   const el=node(stats,'article',d.name+' · '+(brief.stopped?'stopped':d.status));
+   node(el,'p',d.output);
+   node(el,'small','Pending '+d.pending+' · Assigned '+d.assigned+' · Review '+d.review+' · Escalated '+d.escalated+' · Verified '+d.verified);
+ }
  options('approved',v.profiles.filter(c=>c.status==='approved').map(c=>[c.id,c.name]));
+ const book=$('portfolio');book.replaceChildren();
+ for(const item of [...v.portfolio,...(p?[p]:[])].reverse()){
+   const entry=node(book,'details','');
+   node(entry,'summary',item.id+' · '+item.title+' · '+item.tenant+' · '+item.status);
+   node(entry,'pre',JSON.stringify(item.report||item.stages,null,2));
+ }
+ const list=$('caseList');list.replaceChildren();
+ const finished=[p,...v.portfolio].filter(x=>x?.caseFile);
+ if(!finished.length)node(list,'p','Complete a project to review its findings.');
+ for(const x of finished){
+   const f=x.caseFile,box=node(list,'article','');
+   node(box,'h3',x.id+' · '+x.tenant+' · '+x.title);
+   const act=(a,op,i,ref,value)=>co.followUp(a,x.tenant,x.id,op,i,ref,value,f.invoice);
+   f.items.forEach((r,i)=>{
+     node(box,'p','#'+r.job+' · '+r.control+' · '+r.state+' · '+r.next);
+     if(r.evidence)node(box,'small',r.evidence);
+     if(r.state==='open')button(box,'Submit sample evidence',()=>act(lab.agents[x.tenant][r.department].manager,'submit',i));
+     if(r.state==='review'){
+       button(box,'Accept sample',()=>act(lab.reviewer,'accept',i));
+       button(box,'Return for revision',()=>act(lab.reviewer,'return',i));
+     }
+   });
+   if(f.billable&&!f.items.length&&!f.cleanReview)
+     button(box,'Confirm clean assessment',()=>act(lab.reviewer,'confirmClean'));
+   else if(!f.released&&f.items.every(r=>r.state==='reviewed'))button(box,'Approve internal report',()=>act(own,'release'));
+   if(!f.billable)node(box,'p','Planning exercise only · no assessment or billing');
+   if(f.billable&&f.released&&!f.quote)button(box,'Draft sample quote',()=>act(lab.apex,'quote'));
+   if(f.quote){
+     node(box,'p','Quote ₹'+(f.quote/100).toFixed(2)+(f.invoice?' · '+f.invoice+' · Due ₹'+(f.due/100).toFixed(2):' · awaiting owner'));
+     for(const a of f.receipts)node(box,'small',a.ref+' · ₹'+(a.paise/100).toFixed(2)+' ');
+     if(!f.invoice||f.due){
+       const ref=node(box,'input','');ref.placeholder='Unique ref e.g. D520';
+       ref.value='D'+(700000+Number(x.id.slice(1))*1000+(f.invoice?1+f.receipts.length:0));
+       if(!f.invoice)button(box,'Approve sample invoice',()=>act(own,'invoice',null,ref.value));
+       else{
+         const confirmRef=node(box,'input','');confirmRef.placeholder='Type invoice reference to confirm';
+         confirmRef.autocomplete='off';confirmRef.className='confirmInvoice';
+         const amt=node(box,'input','');amt.placeholder='Amount in rupees';amt.value=(f.due/100).toFixed(2);
+         button(box,'Record sample receipt',()=>{
+           if(!/^\d{1,7}(\.\d{1,2})?$/.test(amt.value))throw Error('Invalid amount');
+           const [a,b='']=amt.value.split('.');
+           co.followUp(own,x.tenant,x.id,'received',null,ref.value,Number(a)*100+Number(b.padEnd(2,'0')),confirmRef.value.trim());
+         });
+       }
+     }
+   }
+ }
  const plans=$('plans');plans.replaceChildren();
  for(const c of v.profiles.slice().reverse()){
    node(plans,'h3',c.name+' · '+c.status);
@@ -654,6 +850,14 @@ refreshStudio=()=>{
    const chart=node(plans,'div','','flow');
    for(const d of c.departments){
      const col=node(chart,'article',catalog[d][0]);node(col,'p',catalog[d][1]);node(col,'small',catalog[d][3]);
+   }
+   const draft=restored.get(c.id);
+   if(draft){
+     node(plans,'p','Recovered request · '+draft.tenant+' · '+draft.title+' · fresh approvals required');
+     if(c.status==='approved')button(plans,'Propose fresh project',()=>{
+       co.plan(lab.apex,c.id,draft.tenant,draft.title);
+       $('client').value=draft.tenant;restored.delete(c.id);show('teams');
+     });
    }
    if(c.status==='proposed')for(const ok of [true,false])button(plans,ok?'Approve plan':'Reject',()=>co.decide(own,c.id,ok));
  }
@@ -666,7 +870,11 @@ refreshStudio=()=>{
      node(host,'small',p.tenant+' · One project at a time · independent review after each draft');
    }
    if(!['completed','dissolved'].includes(p.status))for(const s of p.stages)rosterLine(team,p.tenant,s.dept,v);
-   if(['proposed','suspended'].includes(p.status))button(team,'Approve team and objective',()=>{co.start(own);show('workflow')});
+   if(p.status==='suspended'&&p.escalation){
+     node(team,'p','Escalation #'+p.escalation.job+' · cancelled. Close before proposing a fresh assignment.');
+     button(team,'Close escalation',()=>co.closeEscalation(own,p.id,p.escalation.job));
+   }
+   if(!p.escalation&&['proposed','suspended'].includes(p.status))button(team,'Approve team and objective',()=>{co.start(own);show('workflow')});
    if(p.status==='active')button(team,'Suspend team',()=>co.hold(own,false));
    if(!['completed','dissolved'].includes(p.status))button(team,'Dissolve team',()=>co.hold(own,true));
    const flow=node(g,'div','','flow');
@@ -677,6 +885,9 @@ refreshStudio=()=>{
      if(s.job)node(col,'p','Task #'+s.job);
      if(p.status!=='active')return;
      const a=lab.agents[p.tenant][s.dept];
+     if(s.status==='assigned'&&!brief.messages.some(m=>m.job===s.job)){
+       button(col,'Request manager review',()=>{co.route(a.worker,p.tenant,s.job,'request-review');show('executive')});
+     }
      const actions={ready:[['Queue',lab.apex,'queue']],pending:[['Approve',own,'approve'],['Reject',own,'reject']],approved:[['Assign manager’s worker',a.manager,'assign']],assigned:[['Simulate draft',a.worker,'draft'],['Escalate',a.worker,'escalate']],review:[['Simulate reviewer sign-off',lab.reviewer,'verify']]};
      for(const [label,key,op] of actions[s.status]||[])button(col,label,()=>co.progress(key,op));
    });
@@ -702,6 +913,7 @@ $('importer').onclick=async()=>{
    notice('Staged for review under Defensive knowledge.');render();
  }catch{notice('Blocked. Check the approved sample, version order and duplicate status.')}
 };
+const restored=new Map();
 let storage,automatic,timer,serial=Promise.resolve();
 function scheduleAuto(){
  if(!automatic||!window.setTimeout)return;
@@ -725,7 +937,16 @@ async function loadHistory(source=storage,id='archives'){
    const el=node(list,'details','');
    node(el,'summary','Revision '+row.revision+' · '+row.saved);
    node(el,'pre',JSON.stringify(row.work.project,null,2));
-   button(el,'Propose from checkpoint',()=>{storage.recover(lab,own,row);show('companies')});
+   if(Array.isArray(row.work.portfolio))for(const item of row.work.portfolio.slice(-60)){
+     node(el,'pre',JSON.stringify(item,null,2));
+   }
+   button(el,'Propose from checkpoint',()=>{
+     if(row.work.project){
+       const draft=source.proposal(lab,own,row);
+       restored.set(draft.company,draft);
+     }else source.recover(lab,own,row);
+     show('companies');
+   });
  }
 }
 try{
@@ -739,6 +960,13 @@ $('save').onclick=async()=>{
  try{const n=await storage.save(lab);await loadHistory();notice('Saved local revision '+n)}
  catch{notice('Checkpoint failed. Keep this page open and inspect storage.')}
 };
+if(typeof window.addEventListener==='function'){
+ window.addEventListener('storage',event=>{
+   if(event.key==='aegis-v4-halt'&&event.newValue!==null){
+     lab.stop(own);notice('Emergency stop received from another tab.');render();
+   }
+ });
+}
 $('halt').onclick=()=>{
  lab.stop(own);
  try{storage.halt();notice('Stopped. No restart from this desk.')}catch{notice('Session stopped. Browser could not persist stop.')}
