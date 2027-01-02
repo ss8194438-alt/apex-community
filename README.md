@@ -2,6 +2,26 @@
 
 [Open the company dashboard](https://ss8194438-alt.github.io/apex-community/) | [Download browser source and tests](AEGIS-V4-Source.zip) | [Browse modules](source/)
 
+## Cybersecurity dashboard
+
+[Open the dashboard](https://ss8194438-alt.github.io/apex-community/) and select **Cyber Defense** under **Department controls**. This panel is part of the owner dashboard. It checks fictional records only.
+
+```mermaid
+flowchart TD
+    dash["Cybersecurity dashboard - Cyber Defense"]
+    dash --> scope["Select a sample client and queue a scoped draft"]
+    scope --> owner["Human operator approves draft"]
+    owner --> manager["Simulate manager assignment"]
+    manager --> check["Check sample controls"]
+    check --> change["Change approval recorded?"]
+    check --> restore["Restore drill documented?"]
+    change --> result["Pass or Review with next steps"]
+    restore --> result
+    style dash fill:#065f57,color:#fff,stroke:#14b8a6
+```
+
+[Dashboard controls](source/desk.html) call [the assessment function](source/foundation.js) for an assigned, unexpired task. For example, **store-a** needs a change approval review and passes the restore drill check. This exercise does not monitor real networks.
+
 ## Current architecture
 
 Two independent exercises share this repository. In the browser, open **Company map** to explore 18 departments. Select a department to review its team, scope and sample work. The Python desktop lab below runs separately.
@@ -11,6 +31,11 @@ flowchart TB
     person["Human operator"]
     subgraph web["AEGIS V4 - Browser company simulation"]
         desk["Owner dashboard - index.html"]
+        cyber["Cybersecurity dashboard - Cyber Defense panel"]
+        desk --> cyber
+        cyber --> rules
+        cyber --> core
+        style cyber fill:#065f57,color:#fff,stroke:#14b8a6
         ui["Company map and controls - panel.js"]
         org["Company, teams and 18 departments - enterprise.js"]
         rules["Approvals, tasks and emergency stop - policy.js"]
@@ -23,7 +48,7 @@ flowchart TB
         ui --> saves
     end
     subgraph desktop["Python desktop lab"]
-        py["Security desk - desk.py"]
+        py["Desktop security dashboard - desk.py"]
         py --> sim["Three fictional clients - engine.py"]
         py --> pe["Read-only PE headers - binary_review.py"]
     end
