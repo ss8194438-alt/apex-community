@@ -7,6 +7,6 @@ python -I -B -m unittest discover -s tests -v
 node --test --test-concurrency=1 tests/*.test.js
 ```
 
-Local test record for this candidate: 32 Python tests and 51 JavaScript tests passed. Browser checks include simulated DOM exercises. The new GUI and archived builds require separate interactive verification. No external operation was tested. Do not reuse the sample passwords in test cases.
+Local test record for this candidate: 40 Python tests and 51 JavaScript tests passed. Browser checks include simulated DOM exercises. The new GUI and archived builds require separate interactive verification. No external operation was tested. Do not reuse the sample passwords in test cases.
 
-Before approval reproduce tests, verify SHA256SUMS.txt against a trusted copy, inspect all changed paths, check dependency notices, confirm there are no profiles or credentials, exercise stop, backup and recovery in a disposable directory, and review accessible UI at desktop resolutions. Keep prior versions separate. Restore by returning to the earlier checkout and its corresponding trusted data copy. Never replace a live database or rely on a restored file to prove approval.
+Worker tests run rule-based child processes and a mock model binding. No real weights were loaded. Before deployment reproduce tests, verify the revision, inspect all changed paths, check dependency notices, confirm there are no profiles or credentials, exercise stop, backup and recovery in a disposable directory, and review accessible UI at desktop resolutions. Keep prior versions separate. Restore by returning to the earlier checkout and its corresponding trusted data copy. Never replace a live database or rely on a restored file to prove approval.

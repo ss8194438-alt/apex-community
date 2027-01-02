@@ -4,6 +4,31 @@ Founder and human owner role: Saurabh. Apache-2.0. Offline single-operator devel
 
 [Open the browser exercise](https://ss8194438-alt.github.io/apex-community/) · [Owner console source](source/owner.py) · [Task tests](tests/test_control.py)
 
+## Approved workforce runs
+
+[Planner and role prompts](source/workforce.py) · [Queue](source/dispatch.py) · [Regression tests](tests/test_workforce.py)
+
+1. Create and approve a company using the desktop steps below. Select the fictional client and one of six project templates. **Project** drafts a dependency chain and creates missing roles inactive. Existing team permissions are retained. The stages list shows the department, status and predecessor for each task.
+2. Select the first department, approve its role, select the task, enable Simulation and approve five minutes. A subsequent stage requires the previous stage to be released. You may approve independent tasks individually.
+3. **Batch** runs up to ten already approved tasks for the current company and client, one subprocess at a time. Incident response, SOC, governance, infrastructure and QA get priority. Review the job list before confirming. The default uses deterministic specialists. **GGUF** instead requests explicit consent for optional model inference. Neither runs on startup. A worker gets a fixed fictional assignment, up to four scoped topic references and no execution tools.
+4. Inspect the selected draft before QA, Security and Release. These gates stay manual. A changed inbox blocks approval of stale drafts. Cancel and replan affected work. Use **Stop All** to terminate the current batch and cancel open tasks. A failed batch retains earlier drafts and never resumes automatically.
+
+```mermaid
+flowchart TD
+ Owner --> Plan[Executive project plan]
+ Plan --> Team[Department manager and specialist]
+ Team --> Grant[Human task grant]
+ Grant --> Batch[Priority queue]
+ Batch --> Worker[One short-lived process]
+ Worker --> Rules[Offline fixture results]
+ Worker --> Model[Optional local GGUF notes]
+ Rules --> Review[QA and security checks]
+ Model --> Review
+ Review --> Release[Owner decision]
+```
+
+**Optional model path, experimental.** On a separate capable development machine use a trusted local GGUF file and a reviewed compatible installation of llama-cpp-python in the same Python environment. No weights or third-party binaries are distributed. Enter a SHA256 digest from a trusted independent source. The adapter checks file format, hash and memory headroom, then uses two CPU threads, no GPU layers and a 120-second job limit. The executive, manager, specialist and critique roles share one model in sequence. Only notes are generated. Text cannot change permissions or submit work. Keep model files on trusted local storage. A subprocess is not a security sandbox. Stop if model provenance or isolation is uncertain. Real weights, native bindings and GUI interaction have not been verified. A failed model request never silently switches to rules.
+
 ## Desktop additions
 
 **Next Draft** processes one already authorized job within the selected company and client. **Classify** after drafting and before QA runs a small local naive Bayes classifier on the fictional event. It can suggest a topic or abstain. It cannot grant permissions or release anything. This tiny curated example has no measured production accuracy.

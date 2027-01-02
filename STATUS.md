@@ -8,13 +8,13 @@ Development candidate. Each row tracks a mission section. Code paths are under s
 |02|Authority|control.py simulates routing|Independent identity and enforcement for every path|
 |03|Owner|Local PBKDF2 check, grants, revocation, release|Multi-person controls, protected sessions and key recovery|
 |04|AEGIS|Scope, budget and transition guards|External witness, secrets service and isolation|
-|05|Executive|enterprise.js plans and briefs, control.py creates tasks|Cross-project scheduling and daily reports|
+|05|Executive|Six project templates and scoped priority queues|Cross-project scheduling and daily reports|
 |06|Company|Approved SQLite profiles and browser templates|Shared lifecycle and migration|
 |07|Team|One local manager and specialist per scope|Multiple hires and independent skill verification|
 |08|Departments|registry.py has 18 stable definitions, operations.py has 18 fixture outputs|Browser uses older taxonomy, preserve old IDs|
-|09|Workers|Role, message, queue, history, completion count|No independent workers or full runtime lifecycle|
+|09|Workers|Role, message, queue, history, completion count|Short-lived processes only, no always-on agents|
 |10|Core|SQLite, same-scope earlier task dependency, scoped handoff and revocable summary|General dependency graph, priorities, durable messaging|
-|11|Models|Fixture outputs and an optional tiny local text classifier|No live providers, adapters, downloads or paid calls|
+|11|Models|Local classifier and opt-in GGUF adapter with mock tests|Real model validation and native dependency review|
 |12|Resources|Disk, available RAM, CPU thread count, units|GPU, CPU usage, service health and measured sizing|
 |13|Knowledge|foundation.js reviewed browser cards|No shared curated store or retention service|
 |14|Defense|engine.py fixed alerts and binary_review.py inert sample|No file quarantine, real threat detection or live response|
@@ -35,6 +35,6 @@ Development candidate. Each row tracks a mission section. Code paths are under s
 |29|Workflow|Staged in development|Independent review, owner release decision|
 |30|Diagrams|19 views in ARCHITECTURE.md|Review rendered charts|
 |31|Tracker|Section-level matrix|Per-requirement acceptance evidence still incomplete|
-|32|Delivery|Local package only|No production readiness or distribution claim|
+|32|Delivery|Community development code|No production readiness claim|
 
 No third-party source from comparison projects is bundled. No Hugging Face deployment is configured. Keep remote operations, external agents, paid APIs, money movement, publication and production deployment disabled. Future activation needs separate owner approval, technical isolation, independently verified enforcement and hardware testing.
