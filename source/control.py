@@ -5,6 +5,7 @@ from contextlib import closing
 from registry import COMPANY, DEPTS, team, config, DEFAULTS
 from engine import Lab, CLIENTS, RULES, Denied
 import binary_review
+from workforce import inputs, PROJECTS, validate_note, produce
 from specialists import advisory, connect_offer
 from operations import capacity, derive_output, handoff, check_scope
 
@@ -82,7 +83,7 @@ class Desk:
             need(s['audit'][-1]['data']['state']==digest({k:v for k,v in s.items() if k!='audit'}))
         return s
 
-    def apply(self,action,key='',client='',dept='',name=COMPANY,depends='',budget=10):
+    def apply(self,action,key='',client='',dept='',name=COMPANY,depends='',budget=10,entry=None):
         grant=None
         with self.db:
             self.db.execute('BEGIN IMMEDIATE')
@@ -99,7 +100,8 @@ class Desk:
                         j['status']='cancelled'
                 for c in companies.values():
                     for w in c['team'].values():
-                        w.update(status='suspended',queue=[])
+                        if w['status'] not in ('retired','revoked'):
+                            w.update(status='suspended',queue=[])
             elif action=='simulation':
                 s['halt']=False
             elif action in ('share summary','withdraw'):
@@ -123,6 +125,26 @@ class Desk:
                      and type(budget)==int and 1<=budget<=100 and len(companies)<20)
                 key='C'+str(len(companies)+1)
                 companies[key]=dict(name=name,status='draft',team={},budget=budget,used=0)
+            elif action=='project':
+                need(key in companies and not s['halt'] and client in CLIENTS and name in PROJECTS)
+                c=companies[key]
+                need(c['status']=='approved' and len(jobs)+len(PROJECTS[name])<=500)
+                parent=''
+                for d in PROJECTS[name]:
+                    who=client+'/'+d
+                    if who not in c['team']:
+                        c['team'][who]=team(key,client,d)
+                    w=c['team'][who]
+                    need(w['status'] in ('inactive','approved'))
+                    jid='J'+str(len(jobs)+1)
+                    j=dict(company=key,client=client,dept=d,worker=w['id'],
+                           objective=DEPTS[d][1],requires='mock only',depends=parent,
+                           status='pending',history=['project'],units=1,project=name)
+                    j['message']=handoff(j,jid)
+                    jobs[jid]=j
+                    w['queue'].append(jid)
+                    parent=jid
+                actor='APEX Executive planner'
             elif action=='approve company':
                 need(key in companies and companies[key]['status']=='draft' and not s['halt'])
                 companies[key]['status']='approved'
@@ -193,12 +215,25 @@ class Desk:
                                  digest(j['report'])==j['checksum'] and capacity(self.path.parent)['ready'])
                             j['advisory']=advisory(j['report'])
                             actor='local classifier'
-                        elif action=='draft':
+                        elif action in ('draft','specialist'):
                             need(j['status']=='assigned')
                             need(capacity(self.path.parent)['ready'])
                             actor=w['id']
                             j['report']=draft(client,dept)
                             j['checksum']=digest(j['report'])
+                            if action=='specialist':
+                                need(type(entry)==dict and set(entry)=={'packet','note','model'}
+                                     and entry['packet']==inputs(s,key))
+                                note=validate_note(entry['note'])
+                                model=entry['model']
+                                if model=='rules-v1':
+                                    need(note==produce(entry['packet'],j['report'])['note'])
+                                else:
+                                    need(isinstance(model,str) and len(model)==64 and
+                                         all(x in '0123456789abcdef' for x in model))
+                                j['specialist']=dict(note=note,model=model,packet=entry['packet'],
+                                                     authority='untrusted draft only')
+                                j['draft_hash']=digest(j['specialist'])
                             j['status']='drafted'
                         elif action in ('qa','security','release'):
                             before,after,actor={'qa':('drafted','checked','QA mock'),
@@ -207,6 +242,9 @@ class Desk:
                             need(j['status']==before and j['checksum']==digest(j['report'])
                                 and j['report']==draft(client,dept) and
                                 ('advisory' not in j or j['advisory']==advisory(j['report'])))
+                            if 'specialist' in j:
+                                need(j['draft_hash']==digest(j['specialist']) and
+                                     j['specialist']['packet']==inputs(s,key))
                             j['status']=after
                             if action=='release':
                                 w['completed']+=1

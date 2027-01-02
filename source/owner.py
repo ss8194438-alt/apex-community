@@ -3,6 +3,8 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog, simpledialog
 from tkinter.scrolledtext import ScrolledText
 import json
+from dispatch import Batch
+from workforce import PROJECTS, overview
 from operations import capacity
 from control import Desk, CLIENTS, DEPTS, COMPANY
 
@@ -23,6 +25,8 @@ def main():
     del pw
     root.deiconify()
     root.geometry('1050x690')
+    batch=None
+    notice=tk.StringVar(value='No worker running')
     header=tk.Label(root,bg='#102b40',fg='white',font=('Segoe UI',13,'bold'),pady=12)
     header.pack(fill='x')
     left=ttk.Frame(root,padding=10)
@@ -41,7 +45,7 @@ def main():
     output.pack(fill='both',expand=True)
     def refresh(event=None):
         s=desk.view()
-        header.config(text='Saurabh   /   '+desk.mode.upper()+'   |   '+('STOPPED' if s['halt'] else 'Fictional records only')+'   |   0 live AI workers')
+        header.config(text='Saurabh   /   '+desk.mode.upper()+'   |   '+('STOPPED' if s['halt'] else 'Fictional records only')+'   |   '+notice.get())
         def choices(b,values):
             b.config(values=values)
             if b.get() not in values:b.set(values[0] if values else '')
@@ -52,7 +56,10 @@ def main():
               (company.get(),client.get(),d)}
         choices(job,list(rows))
         w=c.get('team',{}).get(client.get()+'/'+d)
-        info={'company':{k:v for k,v in c.items() if k!='team'},'worker':w,
+        info={'executive':overview(s,company.get(),client.get()),
+              'stages':{k:[j['dept'],j['status'],j['depends']] for k,j in s['jobs'].items()
+                        if j['client']==client.get() and j['company']==company.get()},
+              'company':{k:v for k,v in c.items() if k!='team'},'worker':w,
               'tasks':{k:v['status'] for k,v in rows.items()},'selected':rows.get(job.get()),
               'incoming':[j['offer'] for j in s['jobs'].values() if w and
                           j.get('offer',{}).get('recipient')==w['id']],
@@ -63,8 +70,52 @@ def main():
         output.insert('end','OWNER  /  AEGIS  /  EXECUTIVE  /  '+d+'\n'+DEPTS[d][1]+'\n'+DEPTS[d][2]+'\n\n'+json.dumps(info,indent=2,ensure_ascii=False))
         output.config(state='disabled')
     for b in (company,client,dept,job): b.bind('<<ComboboxSelected>>',refresh)
-    def run(a):
+    def tick(active):
+        nonlocal batch
+        if batch is not active:return
         try:
+            if active.tick():
+                notice.set('Processing '+active.key+' / '+str(len(active.finished))+' drafted')
+                header.config(text=notice.get())
+                root.after(200,lambda:tick(active))
+                return
+            notice.set(str(len(active.finished))+' drafts awaiting QA')
+        except Exception as exc:
+            notice.set('Paused. Review the queue.')
+            messagebox.showerror('Batch stopped',str(exc))
+        finally:
+            if active.proc is None and (active.cancelled or not active.todo):
+                batch=None
+                refresh()
+
+    def run(a):
+        nonlocal batch
+        try:
+            if a=='stop' and batch:
+                batch.close()
+                batch=None
+                notice.set('Worker stopped')
+            if a=='project':
+                title=project.get()
+                if messagebox.askyesno('Draft project',title+' / '+client.get()+' / '+', '.join(PROJECTS[title])+'?'):
+                    desk.apply('project',company.get(),client.get(),name=title)
+                    refresh()
+                return
+            if a in ('batch','gguf'):
+                if batch: raise ValueError('Batch already running')
+                model=None
+                if a=='gguf':
+                    path=filedialog.askopenfilename(filetypes=[('Trusted local GGUF','*.gguf')])
+                    if not path:return
+                    pin=simpledialog.askstring('Model verification','Trusted SHA256 from model publisher')
+                    if not pin:return
+                    model=dict(path=path,sha256=pin.strip().lower())
+                active=Batch(desk,company.get(),client.get(),model)
+                if messagebox.askyesno('Authorize draft batch',
+                    f'{company.get()} / {client.get()} / {a}: {active.todo}. Drafts only, no release.'):
+                    batch=active
+                    tick(active)
+                return
             if a=='backup':
                 p=filedialog.asksaveasfilename(defaultextension='.sqlite')
                 if p:desk.backup(p)
@@ -107,7 +158,8 @@ def main():
             refresh()
         except Exception as e:
             messagebox.showerror('Not completed',str(e))
-    for row in ('company|approve company','team|resume|plan','simulation|authorize','draft|qa|security','next draft|classify','share summary|withdraw','release|export|backup','suspend|revoke|retire','cancel|stop'):
+    project=field('Project template',list(PROJECTS))
+    for row in ('project|batch|gguf','company|approve company','team|resume|plan','simulation|authorize','draft|qa|security','next draft|classify','share summary|withdraw','release|export|backup','suspend|revoke|retire','cancel|stop'):
         bar=ttk.Frame(left)
         bar.pack(fill='x',pady=3)
         for act in row.split('|'):
@@ -116,7 +168,9 @@ def main():
                 command=lambda a=act:run(a)).pack(side='left',expand=True,fill='x',padx=1)
     refresh()
     try:root.mainloop()
-    finally:desk.close()
+    finally:
+        if batch:batch.close()
+        desk.close()
 
 if __name__=='__main__':main()
 
