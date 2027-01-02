@@ -1,6 +1,37 @@
-# APEX Community Edition
+# APEX AEGIS — Enterprise AI Cybersecurity
 
-[Open the company dashboard](https://ss8194438-alt.github.io/apex-community/) | [Download browser source and tests](AEGIS-V4-Source.zip) | [Browse modules](source/)
+Founder and human owner role: Saurabh. Apache-2.0. Offline single-operator development lab. All inputs are fictional. No real monitoring, background execution, payments or external AI calls.
+
+[Open the browser exercise](https://ss8194438-alt.github.io/apex-community/) · [Owner console source](source/owner.py) · [Task tests](tests/test_control.py)
+
+## Desktop additions
+
+**Next Draft** processes one already authorized job within the selected company and client. **Classify** after drafting and before QA runs a small local naive Bayes classifier on the fictional event. It can suggest a topic or abstain. It cannot grant permissions or release anything. This tiny curated example has no measured production accuracy.
+
+**Share Summary** after release sends only an output label and reference between approved departments in the same client profile. Create and approve the destination team first. Enter its ID, for example D11. Check Incoming in that department. Withdraw removes current visibility. Suspension or Stop also clears the offer. This is local within the lab. There is no remote agent service.
+
+## Start here
+
+1. Extract the complete archive to a clean directory. Use Python 3.13 with Tk on Windows. From that directory run `python -I -B source/start_owner.py`. No package install or API key. Start with a new unused SQLite filename outside the project. Set a unique local passphrase. The database is **not encrypted**. Never share it, backups or reports.
+2. Select **Company**, accept the suggested name, then **Approve Company**. Choose **store-a** and **D03 Security Operations Center**. Choose **Team** to create the manager and inactive specialist. **Approve role** allows simulation.
+3. Choose **Plan**. Leave dependency blank for the first job. For a dependent task, specify the earlier task ID from the same company and client. A prerequisite must be released first.
+4. Choose **Simulation** and **Approve 5 min**. Inspect the worker and assignment. Choose **Mock draft**, **Qa**, **Security**, **Release** and confirm. **Export** creates a new local JSON file. Expect one fictional backup alert. D08 includes the inert PE sample. D11 records evidence checks. All 18 templates use deterministic examples.
+5. **Stop All** cancels unfinished work and suspends roles. **Simulation** and **Approve role** allow new plans. Revoke and retire are terminal for this profile slot. Backup uses a new file. Close the app, duplicate a trusted backup, choose No at startup, then open the copy. Reopening always starts dormant, with zero usable grants. Recheck approvals manually before resuming. Never restore an old file as proof of current authority.
+
+[Architecture](ARCHITECTURE.md) · [Review matrix](STATUS.md) · [Testing](TESTING.md) · [Security](SECURITY.md)
+
+## Three distinct interfaces
+
+- **New desktop console** above combines source/control.py, source/operations.py and source/registry.py with Python simulation and PE inspection. One foreground operation at a time. A profile starts with ten mock work units, charged at first authorization. Approval expiry applies to work, not readback. The operator can inspect all fictional clients.
+- **Earlier Python exercise** retains source/desk.py and patches/Start-APEX.cmd. It has separate state. Its viewer reads authorized local PE metadata. The new console uses only the built-in inert sample.
+- **Browser exercise** uses index.html or patches/Owner-Desk.html. See [browser notes](BROWSER.md) and the [browser source and tests](AEGIS-V4-Source.zip). Its company map, knowledge cards and invoices use the legacy department catalog and browser storage. The new registry uses stable D01–D18 identifiers. Do not interchange indices or checkpoints. GitHub Pages serves only the browser exercise. It cannot run Python.
+
+## Boundaries
+
+The passphrase verifies a local profile. It does not establish a person's identity. One operator simulates all roles. QA and security recheck deterministic outputs in the same process. No independent reviewer, remotely protected audit, signed authority, OS sandbox or real tenant isolation. Checksums detect accidental edits, not a local writer or rollback. The five-minute grant uses the process monotonic clock. Close the console before sleep. Stop is cooperative between foreground actions. Failed transitions roll back and denied attempts are not durable audit entries. Do not use for customer data, incident response or unattended operations.
+
+No credentials, local profiles, real client examples, private approval modules or model output are included. Keep data outside the repository. Do not merge this directory over a live checkout. Compare paths and review changes first.
+
 
 ## Cybersecurity dashboard
 
