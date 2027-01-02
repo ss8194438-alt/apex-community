@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>APEX Community · Owner desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#162e3e;font:15px/1.48 system-ui}header{background:#102c3e;color:white}main,header>div{max-width:1240px;margin:auto;padding:22px 4%}header>div,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}strong{letter-spacing:3px}header span{color:#98e4d0}button,select{font:inherit;border:1px solid #becfd6;background:white;border-radius:8px;color:#143247;padding:9px 13px;cursor:pointer;max-width:100%}button:hover{border-color:#068772}button:disabled{opacity:.48;cursor:default}.primary{background:#006e5d;color:white;border-color:transparent}.danger{background:#ae3339;color:white;border-color:transparent}h1,h2,h3,p{margin:0 0 10px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:19px}h3{font-size:16px}small,p{color:#536b78}small{font-size:13px}.cards,.grid{display:grid;gap:16px;margin:18px 0;grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1.5fr 1fr}section,article{background:white;border:1px solid #d6e1e6;border-radius:14px;padding:20px;min-width:0}article b{display:block;font-size:27px}.row{border-top:1px solid #e1e8ed;padding:14px 0}.tag{display:inline-block;color:#006854;background:#e2f6ee;border-radius:6px;padding:4px 9px;font-size:13px}.warn{color:#93262b;background:#ffeded}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}details{padding:10px 0;border-top:1px solid #e1e8ed}summary{cursor:pointer}aside{padding:14px;background:#e3edf6;border-radius:10px}#log{max-height:260px;overflow:auto}#log div{padding:7px 0;font:13px/1.5 monospace}#message{margin:10px 0;color:#923a1c}#dept{width:100%;margin:10px 0}.foot{margin:18px 0}button:focus-visible,select:focus-visible{outline:3px solid #d09325}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr;gap:8px}article,section{padding:14px}h1{font-size:25px}}
+#studio{border-top:4px solid #007665;margin:16px 0}#studio nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}#studio nav button{font-size:14px}#studio input{padding:10px;border:1px solid #b5c7cc;border-radius:8px;font:inherit;width:100%;max-width:100%}#studio label{display:grid;gap:6px;min-width:0}#studio .grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}.flow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.flow article{background:#eff7f6;flex:1;min-width:145px;padding:14px;border-left:4px solid teal}#studio pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto}#studio summary{font-weight:bold}#studio [hidden]{display:none}#notice{color:#8c4026}#studio h3{margin-top:12px}header{position:sticky;top:0;z-index:2}
+#structure article{border:1px solid #c7dcd9;padding:14px;border-radius:12px;background:#f7fbfb}
+#structure summary{padding:10px 0;border-top:1px solid #dae6e7;cursor:pointer;font-weight:600}
+#structure .orgline{padding:14px 16px;background:#103247;color:white;border-radius:10px}
+#structure details p{font-size:14px;margin:5px 0}
+#structure details button{margin:6px 0 12px}
+</style>
+<header><div><strong>APEX / AEGIS　 V4</strong><span>OWNER DESK　•　OFFLINE LAB</span><button id="halt" class="danger">Emergency stop</button></div></header><p role="note">One operator simulates all roles. Approval and verification labels are exercises only. No identity or execution authority.</p>
+<main><div class="line"><h1>Operations overview</h1><span id="state" class="tag"></span></div>
+<p>Human owner → APEX director → Department managers → Workers　·　Independent human review</p>
+<aside>Simulation only. All projects and roles are fictional. No client access or live actions. Save checkpoints for review. Reload clears live scopes. Emergency stop stays latched when browser storage is available.</aside>
+<div class="cards" id="cards"></div><div id="message" role="status"></div>
+<section id="studio"><small id="autos" role="status">Project snapshots stay in this browser. Use one tab.</small><div class="line"><h2>Enterprise workspace</h2><button id="save">Save checkpoint</button></div>
+<p id="notice" role="status">Plans and approvals are fictional. Keep private data out.</p>
+<nav id="tabs" aria-label="Enterprise tools"></nav>
+<div id="structure" hidden>
+<h2>APEX • Cybersecurity company</h2>
+<p class="orgline">Owner → APEX Executive → Department manager → Specialist → Review → Owner decision</p>
+<p>किसी विभाग का नाम खोलें और उसके कंट्रोल देखें। विभाग चुनने पर कोई काम शुरू नहीं होता।</p>
+<div id="orgtree" class="grid"></div>
+<p>Local simulation · Only one active work slot. Roles share this session. Python security tests run separately.</p>
+</div>
+<div id="companies"><div class="grid">
+<label>Company name<input id="org" maxlength="65" value="Northstar Labs"></label>
+<label>Company template<select id="kind"></select></label>
+<label>Objective<input id="goal" maxlength="80" value="Review operating controls"></label>
+<label>Additional department<select id="extra"></select></label>
+<label>Proposed unit (optional)<input id="unit" maxlength="65" placeholder="Planning only"></label></div>
+<button id="propose" class="primary">Propose company</button>
+<div id="plans"></div></div>
+<div id="teams" hidden><p>Choose a sample client below. Register and authorize its specialists under Scoped workforce. Selection never grants permissions.</p>
+<div class="grid"><label>Approved company<select id="approved"></select></label><label>Project objective<input id="purpose" value="Check operating evidence" maxlength="80"></label></div>
+<button id="plan">Propose team and project</button><div id="team"></div></div>
+<div id="specialists" hidden><div class="grid"><label>Search roles<input id="filter" maxlength="50"></label>
+<label>Local fixture · context ceiling<select id="model"><option>512</option><option>1024</option><option>2048</option></select></label></div>
+<div id="roster"></div></div>
+<div id="executive" hidden><h3>Executive brief</h3>
+<p>Session only. Counts cover all fictional clients. Acknowledging a message never approves a task.</p>
+<p id="priority" role="status"></p><div id="messages"></div><div id="departments" class="flow"></div></div>
+<div id="cases" hidden><h2>Follow-up &amp; billing</h2><p>Fictional records only. Review the proposed action, not a real control change. Sample rate ₹100 per stage. No bank, sending or payment requests.</p><div id="caseList"></div></div>
+<div id="workflow" hidden><div id="graph"></div></div>
+<div id="library" hidden><h3>Review a sample document</h3><p>Only the two supplied backup text fixtures are recognized. Import version 1 first. Review each card in Defensive knowledge below.</p><input type="file" accept=".txt" id="doc" aria-label="Choose a fixture text file"><button id="importer">Check and stage</button><pre id="sources"></pre></div>
+<div id="samples" hidden><h3>Practice answers</h3>
+<p>Handwritten examples from a fictional store-a exercise. No live model connection. The restore drill was documented. Only the change approval record was missing.</p>
+<div id="drafts" class="flow"></div><p>These samples cannot approve work, change permissions or update the knowledge library.</p></div>
+<div id="history" hidden><h3>Session projects</h3><p>One project runs at a time. Earlier projects are read-only.</p><div id="portfolio"></div><h3>Local checkpoints</h3><p>Last five manual saves. Restore proposes a new plan only. No old authorization or completion transfers.</p><h3>Latest automatic project snapshot</h3><div id="autoHistory"></div><h3>Manual saves</h3><div id="archives"></div><pre id="events"></pre></div>
+</section>
+<div class="grid"><section><h2>Mission inbox</h2><p>Approval allows a draft for five minutes. Verification is a simulated reviewer step.</p><div id="jobs"></div></section>
+<section><h2>Department controls</h2><label for="dept">Department · 18 available</label><select id="dept"></select><div id="scope"></div>
+<div class="tools"><button id="suspend">Suspend</button><button id="resume">Resume</button><button id="revoke">Revoke delegation</button></div>
+<p class="foot">Applies to this department across all three sample clients.</p>
+<label for="client">Sample client</label>
+<div class="tools"><select id="client"><option>store-a</option><option>gym-b</option><option>school-c</option></select><button id="request" class="primary">Internal draft only</button></div></section></div>
+<div class="grid"><section><h2>Client projects</h2><div id="projects"></div><h2>Development & quality</h2><p>Community edition · training only</p><p>Local checks only. External custody and human authentication are pending.</p><small>Resource limit · 1 simulated worker slot. No live CPU or memory telemetry.</small></section>
+<section><h2>Activity & audit</h2><div id="log"></div></section></div>
+<div class="grid"><section><h2>Scoped workforce</h2>
+<p>Uses the selected department and sample client above. Only scoped assignments may read approved cards.</p>
+<div id="agentState" role="status"></div><div class="tools">
+<button id="enlist">Register worker</button><button id="grant">Approve fixture scope · 5 min</button>
+<button id="queue" class="primary">Queue scoped draft</button><button id="assess">Check sample controls</button><button id="remove">Revoke for client</button></div>
+<p id="findings" role="status"></p><p class="foot" id="metrics"></p></section>
+<section><h2>Sample ledger</h2><p>Amounts in INR · fictional records only</p>
+<div id="balance"></div><div class="tools"><button id="pay">Record D1 sample receipt ₹200</button></div></section></div>
+<section><h2>Defensive knowledge · 20 topics</h2><p id="count"></p>
+<label for="topic">Owner preview　</label><select id="topic"></select>
+<p class="foot" id="card"></p><div class="tools"><button id="check">Simulate reviewer check</button><button id="approve">Approve card</button><button id="withdraw">Withdraw</button><button id="lookup">Test assigned worker access</button></div><p id="result" role="status"></p></section>
+<section class="foot"><h2>Authority directory</h2><p>Each manager reports to APEX. Workers may draft only the named output. Targets below are proposed checks.</p><div id="directory"></div></section></main>
+<script>
+/*POLICY*/
+(()=>{
+const $=id=>document.getElementById(id),lab=createLab();
+const seed=(d,t)=>lab.request(lab.apex,d,t,catalog[d][1]);
+seed(1,'store-a');seed(15,'gym-b');seed(14,'school-c');
+$('dept').innerHTML=catalog.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('');
+$('dept').value='1';
+const svc=lab.services,own=lab.owner;
+const choice=()=>[$('client').value,Number($('dept').value)];
+for(const t of ['store-a','gym-b','school-c'])svc.entry(own,t,'D1','invoice',20000);
+$('topic').innerHTML=svc.overview(own).cards.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join('');
+$('topic').value='K01';
+function act(fn){
+ $('message').textContent='';$('result').textContent='';$('findings').textContent='';
+ try{fn()}catch{ $('message').textContent='Denied. Check delegation, expiry and available worker slot.' }
+ render();
+}
+function render(){
+ const {jobs,stopped,log,seats}=lab.snapshot(),d=Number($('dept').value);
+ const count=status=>jobs.filter(j=>j.status===status).length;
+ $('state').textContent=stopped?'Stopped · all open missions cancelled':'Lab active · production on hold';
+ $('state').className=stopped?'tag warn':'tag';
+ $('cards').innerHTML=[['Enabled departments',seats.filter(x=>x==='enabled').length+' / 18'],['Pending approval',count('pending')],['Worker slots',count('assigned')+' / 1'],['Denied actions',log.filter(x=>x.action==='denied').length]].map(([n,v])=>'<article><small>'+n+'</small><b>'+v+'</b></article>').join('');
+ $('scope').innerHTML='<span class="tag">'+seats[d]+'</span><h3>'+catalog[d][1]+'</h3><p>'+catalog[d][2]+'</p><small>Quality target · '+catalog[d][3]+'</small>';
+ const [t]=choice(),view=svc.overview(own),card=view.cards.find(c=>c.id===$('topic').value);
+ const registered=view.roster.some(x=>x.tenant===t&&x.department===d),active=svc.inScope(t,d);
+ const blocked=stopped||seats[d]!=='enabled'||!svc.permitted(t,d);
+ $('agentState').textContent=t+' / '+catalog[d][0]+' · '+(blocked?'Disabled':active?'Authorized':registered?'No active scope':'Unregistered');
+ $('enlist').disabled=registered||blocked;$('grant').disabled=blocked||!registered||active;
+ $('assess').disabled=!active||d!==1;$('queue').disabled=!active;$('remove').disabled=!svc.permitted(t,d);
+ $('metrics').textContent=view.roster.filter(x=>x.active).length+' active scopes · '+count('verified')+' verified · '+count('escalated')+' escalations';
+ $('count').textContent=view.cards.filter(c=>c.status==='active').length+' active · All checks are simulated. No external imports.';
+ $('card').textContent=card.id+' / '+card.category+' / '+card.status+' — '+card.description;
+ const amount=svc.balance(own,t);
+ $('balance').textContent=t+' · Invoiced ₹'+amount.invoice/100+' · Received ₹'+amount.received/100+' · Due ₹'+amount.due/100;
+ $('pay').disabled=stopped||svc.balance(own,t,null).due<20000||seats[15]!=='enabled'||!svc.permitted(t,15);
+ $('check').disabled=stopped||card.status!=='quarantined';$('approve').disabled=stopped||card.status!=='checked';
+ $('withdraw').disabled=stopped||card.status==='withdrawn';$('lookup').disabled=!active;
+ $('request').disabled=blocked||seats[d]!=='enabled';$('halt').disabled=stopped;
+ $('resume').disabled=stopped||seats[d]!=='suspended';$('suspend').disabled=seats[d]!=='enabled';$('revoke').disabled=seats[d]==='revoked';
+ $('jobs').replaceChildren();
+ for(const j of jobs.slice().reverse()){
+  if(j.managed)continue;
+  const el=document.createElement('div');el.className='row';
+  el.innerHTML='<div class="line"><small>#'+j.id+' · '+j.tenant+' / '+catalog[j.dept][0]+'</small><span class="tag">'+j.status+'</span></div><h3>'+(j.scoped?'Scoped · ':'Internal · ')+j.task+'</h3><p>'+catalog[j.dept][2]+(j.dept===15?' · Sample estimate ₹0, no spending authority':'')+'</p>';
+  const tools=document.createElement('div');tools.className='tools';
+  const a=lab.agents[j.tenant][j.dept];
+  const actions={escalated:[['Close escalation',lab.owner,'reject']],pending:[['Approve draft',lab.owner,'approve'],['Reject',lab.owner,'reject']],approved:[['Simulate manager assignment',a.manager,'assign']],assigned:[['Simulate worker draft',a.worker,'draft'],['Escalate',a.worker,'escalate']],review:[['Simulate independent review',lab.reviewer,'verify']]};
+  for(const [label,key,action] of actions[j.status]||[]){
+    const b=document.createElement('button');b.textContent=label;b.className=action==='reject'?'':'primary';
+    b.onclick=()=>act(()=>lab.step(key,j.id,j.tenant,action));tools.append(b);
+  }
+  el.append(tools);$('jobs').append(el);
+ }
+ $('projects').innerHTML=['store-a','gym-b','school-c'].map(t=>'<p class="row">'+t+'　·　'+jobs.filter(j=>j.tenant===t).map(j=>'#'+j.id+' '+j.status).join(', ')+'</p>').join('');
+ $('log').innerHTML=log.reverse().map(x=>'<div>'+x.sequence+'　'+x.role+' / '+x.action+'　#'+x.id+'</div>').join('');
+ if(typeof refreshStudio==='function')refreshStudio();
+ $('directory').innerHTML=catalog.map(([n,a,b,c],i)=>'<details><summary>'+n+' · '+seats[i]+'</summary><p>'+a+' — '+b+'</p><small>Target · '+c+'</small></details>').join('');
+}
+$('halt').onclick=()=>act(()=>lab.stop(lab.owner));
+for(const id of ['dept','client','topic'])$(id).onchange=()=>act(()=>{});
+$('enlist').onclick=()=>act(()=>svc.register(own,...choice()));
+$('remove').onclick=()=>act(()=>svc.revoke(own,...choice()));
+$('pay').onclick=()=>act(()=>svc.entry(own,choice()[0],'D2','received',20000));
+$('grant').onclick=()=>act(()=>{
+ const [t,d]=choice();
+ svc.authorize(own,t,d,{contract:'DEMO-'+t,mandate:'ALLOW-'+t+'/'+d,privacy:'synthetic-only',supervisor:'fixture-reviewer',scope:catalog[d][1],expires:Date.now()+300000});
+});
+$('queue').onclick=()=>act(()=>{const [t,d]=choice();lab.request(lab.apex,d,t,catalog[d][1],true)});
+for(const op of ['check','approve','withdraw'])$(op).onclick=()=>act(()=>svc.review(op==='check'?lab.reviewer:own,$('topic').value,op));
+$('assess').onclick=()=>act(()=>{
+ const [t,d]=choice(),j=lab.snapshot().jobs.find(x=>x.tenant===t&&x.dept===d&&x.scoped&&x.status==='assigned');
+ if(!j){$('findings').textContent='Assign a scoped Cyber Defense draft first.';return}
+ $('findings').textContent=svc.assess(lab.agents[t][d].worker,t,j.id).map(x=>x.control+' · '+(x.passed?'Pass':'Review')+' · '+x.next).join(' / ');
+});
+$('lookup').onclick=()=>act(()=>{
+ const [t,d]=choice(),c=svc.overview(own).cards.find(x=>x.id===$('topic').value);
+ const j=lab.snapshot().jobs.find(x=>x.tenant===t&&x.dept===d&&x.scoped&&x.status==='assigned');
+ if(!j){$('result').textContent='Assign a scoped draft for this department first.';return}
+ const rows=svc.search(lab.agents[t][d].worker,t,d,j.id,c.name.split(' ')[0]);
+ $('result').textContent=rows.find(x=>x.id===c.id)?.text||'No active matching card in this department.';
+});
+$('request').onclick=()=>act(()=>seed(Number($('dept').value),$('client').value));
+for(const op of ['suspend','resume','revoke']) $(op).onclick=()=>act(()=>lab.restrict(lab.owner,Number($('dept').value),op));
+let refreshStudio;
+if(typeof document.querySelector==='function'){
+/*V4UI*/
+}
+render();
+let expired=0;
+setInterval(()=>{
+ const next=lab.snapshot().jobs.filter(j=>j.status==='expired').length;
+ if(next!==expired||svc.inScope(...choice())!==!$('queue').disabled){expired=next;act(()=>{})}
+},3000);
+})();
+</script></html>
