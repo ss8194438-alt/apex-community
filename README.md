@@ -1,4 +1,44 @@
-# APEX Community Edition | 0.2 offline preview
+# APEX Community Edition
+
+[Open the company dashboard](https://ss8194438-alt.github.io/apex-community/) | [Download browser source and tests](AEGIS-V4-Source.zip) | [Browse modules](source/)
+
+## Current architecture
+
+Two independent exercises share this repository. In the browser, open **Company map** to explore 18 departments. Select a department to review its team, scope and sample work. The Python desktop lab below runs separately.
+
+```mermaid
+flowchart TB
+    person["Human operator"]
+    subgraph web["AEGIS V4 - Browser company simulation"]
+        desk["Owner dashboard - index.html"]
+        ui["Company map and controls - panel.js"]
+        org["Company, teams and 18 departments - enterprise.js"]
+        rules["Approvals, tasks and emergency stop - policy.js"]
+        core["Scope, knowledge and sample billing - foundation.js"]
+        saves["Local checkpoints and recovery - storage.js"]
+        desk --> ui
+        ui --> org
+        ui --> rules
+        ui --> core
+        ui --> saves
+    end
+    subgraph desktop["Python desktop lab"]
+        py["Security desk - desk.py"]
+        py --> sim["Three fictional clients - engine.py"]
+        py --> pe["Read-only PE headers - binary_review.py"]
+    end
+    person --> desk
+    person --> py
+    person --> sample["Static report - Preview.html"]
+```
+
+### Browser development
+
+[Build script](source/build.js) combines [HTML](source/desk.html), [controls](source/panel.js), [company workflows](source/enterprise.js), [policy](source/policy.js), [foundation](source/foundation.js) and [storage](source/storage.js). From the repository root run `node source/build.js` with Node 24 and open `patches/Owner-Desk.html`. For the browser tests extract [the complete package](AEGIS-V4-Source.zip) separately and run `node --test tests/*.test.js` from its root.
+
+One operator simulates all roles. No autonomous employees, real payments or external security operations run here. Use fictional data only. Reload resets the session. Saved browser checkpoints may persist.
+
+## Python desktop lab - 0.2 offline preview
 
 APEX is an offline desktop lab that reviews simulated security events for three fictional clients. It uses fixed rules and runs locally. The optional Windows file viewer compares PE headers without running the files.
 
